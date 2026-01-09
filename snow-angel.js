@@ -161,7 +161,7 @@ const cp1 = cp_func(sound("<[[- cp]*2]!3 [- cp - [cp [- cp]]] [- [cp [cp cp]] - 
 const cp2 = cp_func(sound("<[[- cp]*2]!3 [- cp - [cp [- cp]]] [- [cp [- cp]] - cp] [[- cp]*2]!2 [- cp [cp*3]@2]>"))
 const cp3 = cp_func(sound("<[[- cp]*2]!3 [- cp - [cp [- cp]]] [[- cp]*2]!3 [-]>"))
 const cp4 = cp_func(sound("<[[- cp]*2]!3 [- cp - [cp [- cp]]] [- [- [cp cp]] - cp] [[- cp]*2]!2 [[- cp] -]>"))
-const cp5 = cp_func(sound("<[[- cp]*2]!3 [- cp - [cp [- cp]]] [[- cp] [cp [- cp]] - cp] [[- cp]*2]!2 [[- cp] -]>"))
+const cp5 = cp_func(sound("<[[- cp]*2]!3 [- cp - [cp [- cp]]] [[- cp] [cp [- cp]] - cp] [[- cp]*2]!2 [- cp [cp*3]@2]>"))
 const cp6 = cp_func(sound("<[[- cp]*2]!3 [- cp - [cp [- cp]]] [- [- [cp cp]] - cp] [[- cp] -] [[- cp]*2] [[- cp] -]>"))
 
 const drum1 = drum_func(sound(`<[bd*4, [- [hh -]]*4]!3 [[bd!3 -], [- [hh -]]*4] [[[bd bd] bd!3], [- [hh -]]*4] [bd*4, [- [hh -]]*4]!2 [bd -@3]>`))
@@ -171,7 +171,8 @@ const drum4 = drum_func(sound(`<[bd*4, [- [hh -]]*4]!3 [[bd!3 -], [- [hh -]]*4] 
 
 const hihat = drum_func(sound("[-@3 [hh hh]]*2"))
 const hihat2 = drum_func(sound("<[[-@3 [hh hh]]*2]!6 [- [-@3 [hh hh]]] [[-@3 [hh hh]]*2]!2>"))
- 
+const hihat3 = drum_func(sound("<[[-@3 [hh hh]]*2]!3 [- [-@3 [hh hh]]] [[-@3 [hh hh]]*2]!2 [- [-@3 [hh hh]]] [[-@3 [hh hh]] -]>"))
+
 // Stacks
 // -----------------------------------------------------------------------
 $:arrange(
@@ -190,7 +191,7 @@ $:arrange(
   [8, stack(bassline1, bassline1_slide, bass_end_verse, synthmelo2, synthsquare1, hihat, drum1, cp4, synthchords(chords_verse1, ch_verse1))],
   [8, stack(bassline1, bassline1_slide, bass_end_pang, drum2, cp2, synthchords(chords_verse3, ch_chorus))],
   // Verse 2
-  [8, stack(bassline1, bassline1_slide, bass_end_pr, synthmelo3, drum1, cp5, synthchords(chords_verse3, ch_verse3))],
+  [8, stack(bassline1, bassline1_slide, bass_end_pr, synthmelo3, drum2, cp5, hihat3, synthchords(chords_verse3, ch_verse3))],
   [2, stack(synthchords(chords_bridge2, ch_bridge).sound("supersaw").gain(.15).attack(.5).transpose(12))],
   // Bridge
   [8, stack(synthchords(chords_bridge, ch_piano).sound("piano").gain(.5).transpose(-12).attack(.1).lpf(300).sustain(.5).room(0),
